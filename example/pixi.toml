@@ -1,0 +1,11 @@
+[workspace]
+channels = ["https://packages.nodevisa.com/nodevisa/main", "conda-forge"]
+# The platforms nodevisa's channel has `nodevisa-cli` and `nodevisa-build` for.
+platforms = ["osx-arm64", "linux-64", "win-64"]
+
+# The editors run the language server as `pixi run nodevisa-build lsp` in this workspace,
+# as this manifest mentions `nodevisa-build`.
+[dependencies]
+nodevisa-cli = "*"
+# 0.2.0 is the first with `nodevisa build check` and `nodevisa build lsp`.
+nodevisa-build = ">=0.2.0"

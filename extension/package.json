@@ -1,0 +1,85 @@
+{
+  "name": "nodevisa",
+  "displayName": "Nodevisa",
+  "description": "Language server client for Nodevisa Builder projects",
+  "version": "0.1.0",
+  "publisher": "nodevisa",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nodevisa/vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nodevisa/vscode/issues"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "keywords": [
+    "nodevisa",
+    "toml",
+    "lsp"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "extensionPack": [
+    "tombi-toml.tombi"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/nvebp.toml"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Nodevisa",
+      "properties": {
+        "nodevisa.lsp.command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Command that runs the language server, as the program and its arguments, for example `[\"nodevisa\", \"build\", \"lsp\"]`. When empty, it uses the workspace's pixi environment if its manifest depends on `nodevisa-build`, else `nodevisa-build lsp` or `nodevisa build lsp` from `PATH`."
+        },
+        "nodevisa.lsp.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "markdownDescription": "Logs the messages between VSCode and the language server in its output channel, **Nodevisa Language Server**."
+        },
+        "nodevisa.pixi.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Path to the `pixi` program, for example `~/.pixi/bin/pixi`. When empty, it is found on `PATH`, which may lack it when VSCode is not started from a shell."
+        },
+        "nodevisa.pixi.environment": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The pixi environment that has `nodevisa-build`, passed to `pixi run --environment`. When empty, pixi uses its `default` environment."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "nodevisa.lsp.restart",
+        "title": "Restart Language Server",
+        "category": "Nodevisa"
+      }
+    ]
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1",
+    "ovsx": "^1.4.0"
+  }
+}

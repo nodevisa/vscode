@@ -3,3 +3,10 @@
 
 # Local extension
 *.local.*
+
+# Built and used by the pixi tasks
+node_modules/
+*.vsix
+
+# Copied from the root by `pixi run package`
+extension/LICENSE

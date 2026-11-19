@@ -65,3 +65,17 @@ name = "Check spelling with typos"
 language = "system"
 entry = "pixi run typos --force-exclude"
 types = ["text"]
+
+[[repos.hooks]]
+id = "actionlint"
+name = "Lint GitHub workflows with actionlint"
+language = "system"
+entry = "pixi run actionlint"
+files.glob = ".github/workflows/*.{yml,yaml}"
+
+[[repos.hooks]]
+id = "zizmor"
+name = "Audit GitHub workflows with zizmor"
+language = "system"
+entry = "pixi run zizmor --offline"
+files.glob = ".github/workflows/*.{yml,yaml}"

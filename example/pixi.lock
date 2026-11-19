@@ -1,0 +1,38 @@
+version: 7
+platforms:
+- name: osx-arm64
+  virtual-packages:
+  - __unix=0
+  - __osx=13.0
+  - __archspec=0=m1
+environments:
+  default:
+    channels:
+    - url: https://packages.nodevisa.com/nodevisa/main/
+    - url: https://conda.anaconda.org/conda-forge/
+    packages:
+      osx-arm64:
+      - conda: https://packages.nodevisa.com/nodevisa/pkgs/osx-arm64/nodevisa-build-0.2.0-hea27dcd_0.conda
+      - conda: https://packages.nodevisa.com/nodevisa/pkgs/osx-arm64/nodevisa-cli-0.1.0-hea27dcd_0.conda
+packages:
+- conda: https://packages.nodevisa.com/nodevisa/pkgs/osx-arm64/nodevisa-build-0.2.0-hea27dcd_0.conda
+  sha256: ca742e22e32e9a8387ecc2aae00959e40daf44b57c2532587311823b4421c647
+  md5: de546543021f6359794c407ff646d1ac
+  depends:
+  - __osx >=13.0
+  constrains:
+  - __osx >=11.0
+  channel: https://packages.nodevisa.com/nodevisa/main
+  license: MIT
+  size: 4748170
+  timestamp: 1794949184106
+- conda: https://packages.nodevisa.com/nodevisa/pkgs/osx-arm64/nodevisa-cli-0.1.0-hea27dcd_0.conda
+  sha256: 5e7d5593e585076ab9c81b3ef33f553924b04cfcc88ff71515800c816849c33f
+  md5: 1d3ac271f1dbbfb4d82f578ccdffdabc
+  depends:
+  - __osx >=13.0
+  constrains:
+  - __osx >=11.0
+  channel: https://packages.nodevisa.com/nodevisa/main
+  size: 525492
+  timestamp: 1794872586218

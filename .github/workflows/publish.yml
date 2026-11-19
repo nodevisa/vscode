@@ -1,0 +1,44 @@
+# Publishes the version in `extension/package.json` to the VSCode Marketplace and Open VSX.
+# Triggered by hand ("Run workflow", or `gh workflow run publish.yml`) on `main`.
+#
+# Builds extension/nodevisa.vsix once (`pixi run package`) and
+# publishes it to each registry by trusted publishing.
+#
+# Both skip a version they already have (`--skip-duplicate`):
+# - a failed run can be run again,
+# - a fix needs a new version.
+name: publish
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+# So two runs don't publish a version together.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      # For the OIDC token that each registry exchanges.
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
+        with:
+          pixi-version: v0.84.2
+      - id: package
+        run: pixi run package
+      - name: Publish to the VSCode Marketplace
+        run: pixi run publish-vscode --oidc --skip-duplicate
+      # Even if the Marketplace failed, so that one registry's failure doesn't hold back the other.
+      - name: Publish to Open VSX
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: pixi run publish-ovsx --trusted-publishing --skip-duplicate

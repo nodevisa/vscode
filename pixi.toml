@@ -1,7 +1,55 @@
 [workspace]
-name = "nodevisa-vscode"
 channels = ["conda-forge"]
 platforms = ["osx-arm64", "osx-64", "linux-64", "win-64"]
+
+[dependencies]
+nodejs = ">=20"
+
+[tasks]
+vscode = {
+  description = "Opens example/ in a VSCode window running the extension from source, with an isolated profile in .vscode-test/.",
+  cmd = """code --new-window --disable-workspace-trust \
+  --extensions-dir .vscode-test/extensions --user-data-dir .vscode-test/user-data \
+  --extensionDevelopmentPath=$PIXI_PROJECT_ROOT/extension \
+  example example/minimal-invalid/protocol.toml""",
+  depends-on = ["_install", "_example-install", "_tombi-install"],
+}
+package = {
+  description = "Builds extension/nodevisa.vsix.",
+  # vsce takes the license from the extension's directory, and GitHub from the repository's root.
+  cmd = "cp ../LICENSE LICENSE && npx vsce package --out nodevisa.vsix",
+  cwd = "extension",
+  depends-on = ["_install"],
+  inputs = ["extension/**/*", "!extension/node_modules/**", "!extension/*.vsix", "LICENSE"],
+  outputs = ["extension/nodevisa.vsix"],
+}
+publish-vscode = {
+  description = "Publishes extension/nodevisa.vsix to the VSCode Marketplace, with the token in VSCE_PAT (or with `--oidc`, in publish.yml).",
+  cmd = "npx vsce publish --packagePath nodevisa.vsix",
+  cwd = "extension",
+  depends-on = ["package"],
+}
+publish-ovsx = {
+  description = "Publishes extension/nodevisa.vsix to Open VSX, with the token in OVSX_PAT (or with `--trusted-publishing`, in publish.yml).",
+  cmd = "npx ovsx publish nodevisa.vsix",
+  cwd = "extension",
+  depends-on = ["package"],
+}
+publish = {
+  description = "Publishes extension/nodevisa.vsix to the VSCode Marketplace and Open VSX.",
+  depends-on = ["publish-vscode", "publish-ovsx"],
+}
+
+# Hidden (`_`) dependencies.
+_install = {
+  cmd = "npm install",
+  cwd = "extension",
+  inputs = ["extension/package.json", "extension/package-lock.json"],
+  outputs = ["extension/node_modules/.package-lock.json"],
+}
+_example-install = "pixi install --manifest-path example/pixi.toml"
+# The extension pack is not installed for an extension loaded from source.
+_tombi-install = "code --extensions-dir .vscode-test/extensions --install-extension tombi-toml.tombi"
 
 [feature.lint.dependencies]
 prek = ">=0.5.7"
@@ -9,6 +57,8 @@ tombi = ">=1.9.5"
 biome = ">=2.6.3"
 rumdl = ">=0.3.0"
 typos = ">=1.51.1"
+actionlint = ">=1.7.12"
+zizmor = ">=1.31.1"
 
 [feature.lint.tasks]
 lint = { cmd = "prek run --all-files", description = "Run every check on every file" }
