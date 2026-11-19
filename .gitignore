@@ -1,0 +1,5 @@
+# Hidden directories
+.*
+
+# Local extension
+*.local.*

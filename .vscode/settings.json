@@ -1,0 +1,4 @@
+{
+  "biome.lsp.bin": ".pixi/envs/default/bin/biome",
+  "tombi.path": ".pixi/envs/default/bin/tombi"
+}
