@@ -1,8 +1,8 @@
 {
   "name": "nodevisa",
   "displayName": "Nodevisa",
-  "description": "Language server client for Nodevisa Builder projects",
-  "version": "0.1.0",
+  "description": "Language server client for Nodevisa Embedded projects",
+  "version": "0.2.0",
   "publisher": "nodevisa",
   "license": "MIT",
   "icon": "icon.png",
@@ -42,7 +42,7 @@
             "type": "string"
           },
           "default": [],
-          "markdownDescription": "Command that runs the language server, as the program and its arguments, for example `[\"nodevisa\", \"build\", \"lsp\"]`. When empty, it uses the workspace's pixi environment if its manifest depends on `nodevisa-build`, else `nodevisa-build lsp` or `nodevisa build lsp` from `PATH`."
+          "markdownDescription": "Command that runs the language server, as the program and its arguments, for example `[\"nodevisa\", \"embedded\", \"lsp\"]`. When empty, it uses the workspace's pixi environment if its manifest depends on `nodevisa-embedded`, else `nodevisa-embedded lsp` or `nodevisa embedded lsp` from `PATH`."
         },
         "nodevisa.lsp.trace.server": {
           "type": "string",
@@ -63,7 +63,7 @@
         "nodevisa.pixi.environment": {
           "type": "string",
           "default": "",
-          "markdownDescription": "The pixi environment that has `nodevisa-build`, passed to `pixi run --environment`. When empty, pixi uses its `default` environment."
+          "markdownDescription": "The pixi environment that has `nodevisa-embedded`, passed to `pixi run --environment`. When empty, pixi uses its `default` environment."
         }
       }
     },

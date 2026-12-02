@@ -61,13 +61,13 @@ async function restart() {
 }
 
 /**
- * Finds how to run `nodevisa build lsp`, trying in order:
+ * Finds how to run `nodevisa embedded lsp`, trying in order:
  * 1. the `nodevisa.lsp.command` setting;
- * 2. the workspace's pixi environment, when its manifest depends on `nodevisa-build`,
+ * 2. the workspace's pixi environment, when its manifest depends on `nodevisa-embedded`,
  *    so that the server matches the builder version the project pins,
  *    with pixi from `nodevisa.pixi.path` or PATH, in the environment `nodevisa.pixi.environment`;
- * 3. `nodevisa-build` on PATH;
- * 4. `nodevisa` on PATH (from a global `nodevisa-cli` install), as `nodevisa build`.
+ * 3. `nodevisa-embedded` on PATH;
+ * 4. `nodevisa` on PATH (from a global `nodevisa-cli` install), as `nodevisa embedded`.
  * Returns `{ command, args }`, or a message saying what was tried.
  *
  * Keep it in sync with `language_server_command` in nodevisa/zed's extension/src/lib.rs.
@@ -91,38 +91,38 @@ function serverCommand(root) {
         "--manifest-path",
         manifest,
         ...(environment ? ["--environment", environment] : []),
-        "nodevisa-build",
+        "nodevisa-embedded",
         "lsp",
       ],
     };
   }
 
-  const build = which("nodevisa-build");
+  const build = which("nodevisa-embedded");
   if (build) {
     return { command: build, args: ["lsp"] };
   }
 
   const cli = which("nodevisa");
   if (cli) {
-    return { command: cli, args: ["build", "lsp"] };
+    return { command: cli, args: ["embedded", "lsp"] };
   }
 
   const pixiHint = manifest
     ? " (pixi is not on PATH: set `nodevisa.pixi.path`)"
     : "";
   return (
-    "could not find the language server. Add `nodevisa-build` to the workspace's pixi manifest" +
+    "could not find the language server. Add `nodevisa-embedded` to the workspace's pixi manifest" +
     pixiHint +
-    ", put `nodevisa-build` or `nodevisa` on PATH, or set `nodevisa.lsp.command`."
+    ", put `nodevisa-embedded` or `nodevisa` on PATH, or set `nodevisa.lsp.command`."
   );
 }
 
-/** The pixi manifest at the workspace root that depends on `nodevisa-build`, if any. */
+/** The pixi manifest at the workspace root that depends on `nodevisa-embedded`, if any. */
 function pixiManifest(root) {
   for (const name of ["pixi.toml", "pyproject.toml"]) {
     const file = path.join(root, name);
     try {
-      if (fs.readFileSync(file, "utf8").includes("nodevisa-build")) {
+      if (fs.readFileSync(file, "utf8").includes("nodevisa-embedded")) {
         return file;
       }
     } catch {

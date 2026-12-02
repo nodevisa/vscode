@@ -1,6 +1,6 @@
 # Nodevisa for VSCode
 
-The VSCode extension for Nodevisa Builder projects.
+The VSCode extension for Nodevisa Embedded projects.
 What it does and how it finds the language server are in [`extension/README.md`](extension/README.md),
 which is also its page on the VSCode Marketplace and Open VSX.
 
@@ -21,9 +21,9 @@ pixi run vscode
 
 `example/` is a pixi workspace with:
 
-- `nodevisa-cli` and `nodevisa-build` from nodevisa's channel,
+- `nodevisa-cli` and `nodevisa-embedded` from nodevisa's channel,
 - `minimal/`, a valid project, and
-- `minimal-invalid/`, that has an error that `nodevisa-build lsp` reports.
+- `minimal-invalid/`, that has an error that `nodevisa-embedded lsp` reports.
 
 It needs the `code` command on `PATH` (a shell alias is not enough, as pixi tasks don't see aliases):
 run **Shell Command: Install 'code' command in PATH** from the command palette.
